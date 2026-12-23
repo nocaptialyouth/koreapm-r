@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>전국 재활·요양기관 통합 안내 포털 | 재활지도 (koreapmr.com)</title>
-    <meta name="description" content="보건복지부 지정 제3기 회복기 재활의료기관, 간호간병통합서비스 병동, 전국 15개 권역 1,155개소 재활의학과 전문의 병원 및 요양병원 리스트를 한눈에 확인하세요. 보호자를 위한 재활 골든타임 계산기 및 전문 칼럼 수록.">
+    <meta name="description" content="보건복지부 지정 제3기 회복기 재활의료기관, 간호간병통합서비스 병동, 전국 15개 권역 620곳 재활의학과 전문의 병원 및 요양병원 리스트를 한눈에 확인하세요. 보호자를 위한 재활 골든타임 계산기 및 전문 칼럼 수록.">
     <meta name="keywords" content="재활병원, 요양병원, 재활의학과, 회복기 재활의료기관, 간호간병통합서비스 재활, 뇌졸중 재활, 척수손상 재활, 고관절골절 재활, 연하재활, 대구 재활병원, 부산 재활병원, 서울 재활병원, 경기 재활병원, 보호자 재활 가이드">
     <link rel="canonical" href="https://koreapmr.com/">
     
@@ -65,7 +65,7 @@
             "name": "간호간병통합서비스 재활병원의 간병비 절감 효과는 어느 정도인가요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "24시간 개인 간병인 고용 시 월 400만~450만 원에 달하는 간병비 부담이 간호간병통합서비스 이용 시 건강보험이 적용되어 월 100만~130만 원 수준으로 대폭 절감됩니다."
+              "text": "24시간 개인 간병인 고용 시 월 400만~450만 원에 달하는 간병비 부담이 간호간병통합서비스 이용 시 건강보험이 적용되어 월 100만~140만 원 수준으로 대폭 절감됩니다."
             }
           },
           {
@@ -133,26 +133,25 @@
             </div>
         </nav>
 
-        <!-- Stats Bar (auto-synced with current date & portal-data.js) -->
-        <div class="stats-bar" id="statsBar" hidden>
+        <!-- Stats Bar (지역 사이트 실제 수록 기관 합계 · 고정 집계일) -->
+        <div class="stats-bar" id="statsBar">
             <div class="stats-bar-inner">
                 <div class="stats-bar-item">
                     <span>🏥 서비스 운영 지역</span>
-                    <strong id="statRegionCount">-</strong>
+                    <strong id="statRegionCount">15</strong>
                     <span>개 권역</span>
                 </div>
                 <div class="stats-bar-divider"></div>
                 <div class="stats-bar-item">
                     <span>📋 수록 재활·요양기관</span>
-                    <strong id="statHospitalCount">-</strong>
-                    <span>개소 이상</span>
+                    <strong id="statHospitalCount">620</strong>
+                    <span>곳</span>
                 </div>
                 <div class="stats-bar-divider"></div>
                 <div class="stats-bar-item">
-                    <span>🔄 데이터 기준</span>
-                    <!-- 접속일 및 최신 정기 검증 주기에 맞춰 자동 최신화 표시됩니다 -->
-                    <strong id="statLastUpdated" class="stats-bar-updated">자동 계산 중...</strong>
-                    <span class="stats-verified-chip">실시간 자동 최신화 · HIRA·복지부 검증</span>
+                    <span>🔄 집계 기준</span>
+                    <strong id="statLastUpdated" class="stats-bar-updated">2026년 12월 23일</strong>
+                    <span class="stats-verified-chip">지역별 수록 기관 합계</span>
                 </div>
             </div>
         </div>
@@ -171,9 +170,9 @@
                     <p class="hero-lead">어려운 재활 병원 찾기, 이제 거주하시는 지역을 선택하여 시작해 보세요.<br>보건복지부 지정 회복기 기관, 간호간병통합 병동 정보를 보호자의 시선에서 쉽게 알려 드립니다.</p>
 
                     <!-- 1. 5대 대권역 스마트 탭 -->
-                    <div class="zone-filter-bar" aria-label="5대 권역 바로가기">
+                    <div class="zone-filter-bar" aria-label="권역 바로가기">
                         <div class="filter-group-header">
-                            <span class="filter-group-label">🗺️ 5대 권역 선택:</span>
+                            <span class="filter-group-label">🗺️ 권역 선택:</span>
                         </div>
                         <div class="zone-chips-scroll" id="zoneChipsScroll">
                             <button type="button" class="zone-chip active" data-zone="all">🌟 전국 전체 <span class="badge-count">15</span></button>
@@ -225,19 +224,19 @@
                 </div>
             </header>
 
-            <!-- Right: Latest News (자동 최신화 연동 & 클릭 시 상세 모달 지원) -->
+            <!-- Right: Latest News (업데이트 기록 & 클릭 시 상세 모달) -->
             <aside class="hero-news-aside" id="newsSection" aria-label="최신 소식 및 업데이트" hidden>
                 <div class="news-section-header">
                     <div class="news-header-left">
                         <div class="news-header-title-row">
                             <h2>📢 최신 소식 &amp; 업데이트</h2>
-                            <span class="news-auto-sync-badge">🟢 자동 최신화 연동</span>
+                            <span class="news-auto-sync-badge">📝 업데이트 기록</span>
                         </div>
-                        <span class="news-click-tip">💡 공공데이터 정기 검증 주기에 맞춰 자동 갱신됩니다 (클릭 시 상세 열람)</span>
+                        <span class="news-click-tip">💡 데이터를 고친 날짜와 내용을 남깁니다 (클릭 시 상세 열람)</span>
                     </div>
                 </div>
                 <div class="news-list" id="newsList">
-                    <!-- app.js 가 최신 날짜순으로 자동 최신화 렌더링하며 클릭 시 모달 오픈 -->
+                    <!-- app.js 가 최신 날짜순으로 렌더링하며 클릭 시 모달 오픈 -->
                 </div>
             </aside>
 
@@ -399,7 +398,7 @@
             <section class="region-list-section" aria-label="지역별 서비스 목록">
                 <div class="list-header">
                     <h2>🏢 지역별 서비스 목록</h2>
-                    <p class="list-count"><strong id="activeCount">-</strong>개 지역 운영 중</p>
+                    <p class="list-count"><strong id="activeCount">15</strong>개 지역 운영 중</p>
                 </div>
                 
                 <div class="regions-grid" id="regionsGrid">
@@ -427,7 +426,7 @@
             <div class="section-title-wrapper">
                 <div class="section-tag-badge">🧭 STEP-BY-STEP REHABILITATION ROADMAP</div>
                 <h2>🗓️ 발병부터 자택 복귀까지: 시기별 재활 &amp; 행정 표준 타임라인</h2>
-                <p class="section-lead">뇌졸중·척수손상·골절 발병 후 보호자가 당황하지 않고 건강보험 혜택과 국비 지원을 100% 챙길 수 있는 4단계 필수 로드맵입니다.</p>
+                <p class="section-lead">뇌졸중·척수손상·골절 발병 후 보호자가 당황하지 않고 건강보험 혜택과 국비 지원을 빠짐없이 챙기는 데 도움이 되는 4단계 로드맵입니다.</p>
             </div>
             <div class="roadmap-grid">
                 <article class="roadmap-step-card">
@@ -466,7 +465,7 @@
                     <h3>📋 장기요양등급 사전 신청 &amp; 퇴원계획 수립</h3>
                     <p>회복기 입원 만기(뇌졸중 최대 180일)를 앞두고 자택 복귀 또는 유지기 요양병원 전원을 결정하며 국가 복지 제도를 신청하는 시기입니다.</p>
                     <ul class="roadmap-action-list">
-                        <li><strong>노인장기요양보험 등급 신청 (퇴원 30일 전):</strong> 65세 이상 또는 뇌혈관질환자 대상 공단 방문조사 및 등급 판정 진행</li>
+                        <li><strong>노인장기요양보험 등급 신청 (퇴원 30~40일 전):</strong> 65세 이상 또는 뇌혈관질환자 대상 공단 방문조사 및 등급 판정 진행</li>
                         <li><strong>병원 퇴원지원팀 상담:</strong> 자택 내 안전손잡이 설치, 문턱 제거 등 주거환경 개선 및 지역사회 보건소 연계</li>
                         <li><strong>보조기기 처방 및 훈련:</strong> 발목보조기(AFO), 워커, 맞춤형 휠체어 처방 및 보호자 돌봄 교육 이수</li>
                     </ul>
@@ -723,7 +722,7 @@
                         <span class="faq-chevron">▼</span>
                     </button>
                     <div class="faq-answer">
-                        <p><strong>회복기 재활병원에서 간호간병통합병동을 이용할 경우 간병비 포함 월 100만~150만 원 선입니다.</strong> 반면 일반 병원에서 개인 사설 간병인을 고용하면 월 400만~450만 원의 큰 비용이 발생합니다. 일반 요양병원은 공동 간병(1:4~1:6)을 통해 월 150만~250만 원 선이지만 1:1 집중 재활치료 시간은 회복기 병원에 비해 짧습니다.</p>
+                        <p><strong>회복기 재활병원에서 간호간병통합병동을 이용할 경우 간병비 포함 본인부담이 월 100만~140만 원 선입니다.</strong> 반면 일반 병원에서 개인 사설 간병인을 고용하면 월 400만~450만 원의 큰 비용이 발생합니다. 일반 요양병원은 공동 간병(1:4~1:6)을 통해 월 160만~240만 원 선이지만 1:1 집중 재활치료 시간은 회복기 병원에 비해 짧습니다.</p>
                     </div>
                 </div>
 
@@ -792,7 +791,7 @@
                 <div class="editorial-grid">
                     <div class="editorial-item">
                         <strong>1. 공공데이터 4중 교차 검증</strong>
-                        <p>수록된 전국 15개 권역 1,155개소 이상의 병원 정보는 <strong>보건복지부(회복기 재활의료기관 지정 고시), 건강보험심사평가원(HIRA 병원·약국 의료자원 현황), 국민건강보험공단(간호간병통합서비스 운영기관), 근로복지공단(산재보험 재활인증의료기관)</strong>의 공식 공공데이터를 기반으로 교차 검증됩니다.</p>
+                        <p>수록된 전국 15개 권역 620곳의 병원 정보는 <strong>보건복지부(회복기 재활의료기관 지정 고시), 건강보험심사평가원(HIRA 병원·약국 의료자원 현황), 국민건강보험공단(간호간병통합서비스 운영기관), 근로복지공단(산재보험 재활인증의료기관)</strong>의 공식 공공데이터를 기반으로 교차 검증됩니다.</p>
                     </div>
                     <div class="editorial-item">
                         <strong>2. 비영리·독립 편집 원칙 (No Paid Ranking)</strong>
@@ -809,9 +808,11 @@
         <!-- Footer -->
         <footer class="app-footer">
             <p class="footer-copy">© 2026 전국 재활·요양기관 통합 안내 포털 (koreapmr.com). All rights reserved.</p>
-            <p class="footer-meta">본 포털은 보건복지부, 건강보험심사평가원(HIRA), 국민건강보험공단, 근로복지공단 공공 데이터를 바탕으로 검증 및 구축되었습니다.</p>
+            <p class="footer-meta">본 포털은 보건복지부, 건강보험심사평가원(HIRA), 국민건강보험공단, 근로복지공단 공공 데이터를 바탕으로 운영자가 직접 정리했습니다. 병원별 최신 정보는 해당 병원에 꼭 확인해 주세요.</p>
             <div id="footerFreshness"></div>
             <div class="footer-links">
+                <a href="about.html">서비스 소개</a>
+                <span class="sep">|</span>
                 <a href="privacy.html">개인정보처리방침</a>
                 <span class="sep">|</span>
                 <a href="terms.html">이용약관</a>
