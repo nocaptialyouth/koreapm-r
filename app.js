@@ -3,7 +3,7 @@
  * 전국 재활·요양기관 통합 안내 포털 (koreapmr.com)
  * 
  * ✅ 주요 기능:
- * 1. [스마트 자동 최신화 엔진] 접속일 기준 상단 '데이터 기준일' & '최신 소식' 날짜/연월 자동 동기화
+ * 1. 날짜 표기: portal-data.js에 적힌 실제 날짜만 사용 (접속일 자동 변경 없음)
  * 2. 최신 소식 동적 렌더링 & 클릭 시 상세 모달(newsDetailModal) 팝업 열람
  * 3. 5대 대권역(수도권/영남/충청·세종/호남/강원·제주) 스마트 탭 + 특화 시설 복합 필터링
  * 4. [전문가 기능 1] 3초 재활 골든타임 & 간병비 절감 인터랙티브 자가진단 계산기
@@ -161,50 +161,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /**
-     * ✅ 스마트 자동 최신화 엔진 (Auto-Freshness Engine)
-     * 접속 시점의 실제 날짜를 기준으로 데이터 기준일 및 최신 소식 날짜·연월 표기를
-     * 자동으로 최신 상태로 유지합니다.
+     * 날짜 표기 정책: 데이터 기준일과 소식 날짜는 portal-data.js에 적힌 실제 날짜만 사용합니다.
+     * (접속일로 날짜를 바꾸지 않습니다. 데이터를 실제로 고친 날 portal-data.js의 날짜를 직접 수정하세요.)
      */
     function syncPortalFreshness(data) {
         if (!data) return;
-        const now = new Date();
-        // 기준 최소일 방어 (시스템 시계가 과거로 잘못 설정된 기기 대비)
-        const baseFallback = new Date('2026-10-27T00:00:00+09:00');
-        const effectiveNow = (now > baseFallback) ? now : baseFallback;
-
-        // 1. meta.lastUpdated를 오늘(또는 가장 최근 정기 동기화일)로 자동 갱신
-        const todayIso = toIsoDateString(effectiveNow);
-        if (!data.meta) data.meta = {};
-        if (!data.meta.lastUpdated || data.meta.lastUpdated < todayIso) {
-            data.meta.lastUpdated = todayIso;
-        }
-
-        // 2. news 배열의 autoDaysAgo 기준 날짜 및 동적 연/월/분기 텍스트 치환
         if (Array.isArray(data.news)) {
             data.news.forEach(item => {
-                let targetDateObj = effectiveNow;
-                if (typeof item.autoDaysAgo === 'number') {
-                    targetDateObj = new Date(effectiveNow.getTime() - item.autoDaysAgo * 86400000);
-                    item.date = toIsoDateString(targetDateObj);
-                } else if (item.date) {
-                    const parsed = new Date(item.date + 'T00:00:00+09:00');
-                    if (!isNaN(parsed.getTime())) targetDateObj = parsed;
+                const parsed = item.date ? new Date(item.date + 'T00:00:00+09:00') : null;
+                if (parsed && !isNaN(parsed.getTime())) {
+                    item.title      = applyDateTokens(item.title, parsed);
+                    item.desc       = applyDateTokens(item.desc, parsed);
+                    item.detailHtml = applyDateTokens(item.detailHtml, parsed);
                 }
-                item.title      = applyDateTokens(item.title, targetDateObj);
-                item.desc       = applyDateTokens(item.desc, targetDateObj);
-                item.detailHtml = applyDateTokens(item.detailHtml, targetDateObj);
             });
-        }
-
-        // 3. 히어로 배지 및 푸터 연도 자동 최신화
-        const currentYear = effectiveNow.getFullYear();
-        const heroSubpill = document.querySelector('.hero-subpill');
-        if (heroSubpill) {
-            heroSubpill.textContent = `${currentYear} 보건복지부 제3기 고시 반영`;
-        }
-        const footerCopy = document.querySelector('.footer-copy');
-        if (footerCopy) {
-            footerCopy.textContent = `© ${currentYear} 전국 재활·요양기관 통합 안내 포털 (koreapmr.com). All rights reserved.`;
         }
     }
 
@@ -219,16 +189,9 @@ document.addEventListener('DOMContentLoaded', () => {
         statHospitalCount.textContent = totalHospitals.toLocaleString('ko-KR');
 
         // 최신 소식 및 메타 데이터 중 가장 최근 날짜를 자동으로 찾아 '데이터 기준일'에 반영
-        let latestDate = data.meta.lastUpdated || '2026-10-27';
-        if (data.news && data.news.length > 0) {
-            data.news.forEach(n => {
-                if (n.date && n.date > latestDate) {
-                    latestDate = n.date;
-                }
-            });
-        }
+        const latestDate = data.meta.lastUpdated;
 
-        statLastUpdated.textContent = formatDate(latestDate);
+        if (latestDate) statLastUpdated.textContent = formatDate(latestDate);
         statsBar.removeAttribute('hidden');
         renderFooterFreshness(latestDate);
     }
@@ -445,7 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : '';
 
             const countChip = region.count
-                ? `<span class="card-count-chip">📋 ${region.count.toLocaleString('ko-KR')}개소 이상</span>`
+                ? `<span class="card-count-chip">📋 ${region.count.toLocaleString('ko-KR')}곳 수록</span>`
                 : '';
 
             const tagsHtml = (region.tags || []).map(t => `<span>${t}</span>`).join('');
@@ -477,7 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
         footerFreshness.style.textAlign = 'center';
         footerFreshness.style.display   = 'block';
         footerFreshness.style.marginTop = '12px';
-        footerFreshness.innerHTML = `<span class="data-freshness">🟢 심평원·복지부 공공데이터 실시간 자동 교차검증 기준일: ${formatDate(lastUpdated)}</span>`;
+        footerFreshness.innerHTML = `<span class="data-freshness">수록 기관 수 집계일: ${formatDate(lastUpdated)}</span>`;
     }
 
     // --------------------------------------------------------
@@ -652,17 +615,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 간병비 절감 계산 (입원 개월 수 연동 + 본인부담상한제 환급 안내)
         const months = calcMonths ? parseInt(calcMonths.value, 10) : 3;
-        const totalSavedPrivate = (310 * months).toLocaleString('ko-KR');
-        const totalSavedGroup   = (95 * months).toLocaleString('ko-KR');
+        const totalSavedPrivate = (300 * months).toLocaleString('ko-KR');
+        const totalSavedGroup   = (80 * months).toLocaleString('ko-KR');
 
-        let careSavingText = `${months}개월 총 약 ${totalSavedPrivate}만 원 절감 (월 310만 원↓)`;
-        let careSavingDesc = `개인 사설 간병(월 420만 원) ➔ 간호간병통합(월 110만 원 내외) + 건강보험 본인부담상한제 초과금 추가 환급 대상!`;
+        let careSavingText = `${months}개월 총 약 ${totalSavedPrivate}만 원 절감 (월 300만 원↓)`;
+        let careSavingDesc = `개인 사설 간병(월 420만 원) ➔ 간호간병통합(월 120만 원 내외) + 건강보험 본인부담상한제 초과금 추가 환급 대상!`;
         if (careType === 'family') {
-            careSavingText = `${months}개월 가족 간병 부담 100% 해소`;
+            careSavingText = `${months}개월 가족 간병 부담 크게 줄임`;
             careSavingDesc = `병원 전문 간호인력이 24시간 전담 케어하여 보호자의 직장·생업 유지가 가능하며 입원료 본인부담상한제가 적용됩니다.`;
         } else if (careType === 'group') {
             careSavingText = `${months}개월 총 약 ${totalSavedGroup}만 원 절감`;
-            careSavingDesc = `요양병원 다인실 공동간병(월 200만 원대) 대비 경제적이며 전문 간호팀 케어 및 본인부담상한제 환급 혜택을 받습니다.`;
+            careSavingDesc = `요양병원 공동간병(월 약 200만 원) ➔ 간호간병통합(월 120만 원 내외)으로 경제적이며 전문 간호팀 케어 및 본인부담상한제 환급 혜택을 받습니다.`;
         }
 
         calcResultBox.innerHTML = `
@@ -885,7 +848,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // ✅ 접속일 기준 자동 최신화 수행
+        // 소식 날짜 토큰 치환 (실제 날짜 기준)
         syncPortalFreshness(data);
 
         renderStatsBar(data);
