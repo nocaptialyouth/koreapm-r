@@ -1,0 +1,49 @@
+# 재활지도 (koreapmr.com)
+
+> 전국 재활·요양기관 통합 안내 포털입니다. 뇌졸중, 척수손상, 골절 수술 뒤 회복기 재활병원과 요양병원을 찾는 환자와 보호자를 위해 15개 권역 지역 사이트와 안내 글을 제공합니다.
+
+## 수록 현황 (2026년 12월 기준)
+
+- 15개 권역 지역 사이트에 실린 기관: 모두 693곳
+- 회복기 지정 여부는 보건복지부 제3기 회복기 재활의료기관 지정 목록(2026년 3월~2029년 2월)을 기준으로 합니다.
+- 회복기 재활 입원 기한(보건복지부 재활의료기관 안내): 뇌손상·척수손상은 발병 또는 수술 후 90일 이내 입원, 입원일로부터 최대 180일. 고관절·골반·대퇴 골절은 30일 이내, 최대 30일. 2부위 이상 골절, 하지 절단, 비사용 증후군은 60일 이내, 최대 60일.
+- 기관 정보와 비용은 바뀔 수 있으므로 방문 전에 해당 기관과 국민건강보험공단 등 공식 기관에 확인해야 합니다. 이 사이트는 의료 상담을 대신하지 않습니다.
+
+## 지역 사이트
+
+- [부산 재활기관 찾기](https://busanpm-r.vercel.app/): 269곳
+- [충북 재활기관 찾기](https://chungbukpm-r.vercel.app/): 32곳
+- [충남대전 재활기관 찾기](https://chungnamdaejeonpm-r.vercel.app/): 22곳
+- [대구 재활기관 찾기](https://daegupm-r.vercel.app/): 52곳
+- [강원특별자치도 재활기관 검색 가이드](https://gangwonstatepm-r.vercel.app/): 37곳
+- [경북 재활기관 찾기](https://gyeongbukpm-r.vercel.app/): 38곳
+- [경기도 재활기관 찾기](https://gyeonggidopm-r.vercel.app/): 42곳
+- [경남 재활기관 찾기](https://gyeongnampm-r.vercel.app/): 45곳
+- [인천 재활기관 찾기](https://incheonpm-r.vercel.app/): 22곳
+- [제주 재활기관 찾기](https://jejupm-r.vercel.app/): 14곳
+- [전북특별자치도 재활기관 찾기](https://jeonbukpm-r.vercel.app/): 27곳
+- [전라광주 재활기관 찾기](https://jeonnamgwangjupm-r.vercel.app/): 29곳
+- [세종 재활기관 찾기](https://sejongpm-r.vercel.app/): 9곳
+- [서울 재활기관 찾기](https://seoulpm-r.vercel.app/): 17곳
+- [울산 재활기관 찾기](https://ulsanpm-r.vercel.app/): 38곳
+
+## 안내 글
+
+- [뇌졸중·뇌출혈 골든타임 재활병원 선택 기준 & 90일 규정 총정리](https://koreapmr.com/column-1.html)
+- [간호간병통합서비스 재활병원 간병비 절감 계산 & 현명한 입원 팁](https://koreapmr.com/column-2.html)
+- [보건복지부 지정 회복기 재활의료기관 vs 일반 요양병원 5가지 핵심 차이](https://koreapmr.com/column-3.html)
+- [산재보험 및 자동차보험 승인 환자를 위한 집중재활 지정병원 이용 요령](https://koreapmr.com/column-4.html)
+- [연하장애(삼킴장애) 콧줄(비위관) 제거를 위한 연하재활치료 및 식이 단계 가이드](https://koreapmr.com/column-5.html)
+- [퇴원 전 필수 신청! 노인장기요양보험 등급 신청 시기 및 복지용구 국비 지원법](https://koreapmr.com/column-6.html)
+- [고관절·대퇴골 골절 및 인공관절 수술 후 30일 골든타임 회복기 집중재활 가이드](https://koreapmr.com/column-7.html)
+- [뇌졸중·척수손상 환자 장애인 등록 신청 시기(발병 6개월) 및 구비서류 총정리](https://koreapmr.com/column-8.html)
+- [중증질환 산정특례(본인부담 5%) 기준 & 본인부담상한제·재난적 의료비 환급 신청법](https://koreapmr.com/column-9.html)
+- [재활병원 첫 입원·전원 시 필수 준비물 리스트 & 간호간병병동 반입 금지 물품 가이드](https://koreapmr.com/column-10.html)
+
+## 사이트 정보
+
+- [서비스 소개](https://koreapmr.com/about.html)
+- [문의](https://koreapmr.com/contact.html)
+- [개인정보처리방침](https://koreapmr.com/privacy.html)
+- [이용약관](https://koreapmr.com/terms.html)
+- [면책 고지](https://koreapmr.com/disclaimer.html)
